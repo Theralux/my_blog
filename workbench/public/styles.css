@@ -144,6 +144,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .markdown-preview h1, .markdown-preview h2, .markdown-preview h3 { line-height: 1.45; margin: 1.2em 0 .6em; }
 .markdown-preview h1:first-child, .markdown-preview h2:first-child, .markdown-preview h3:first-child { margin-top: 0; }
 .markdown-preview p { margin: 0 0 1em; }
+.markdown-preview > p.post-paragraph { text-indent: 2em; }
 .markdown-preview a { color: var(--blue); }
 .markdown-preview img { display: block; max-width: 100%; margin: 1.1em auto; border-radius: 10px; }
 @supports (aspect-ratio: attr(width type(<number>)) / 1) {

@@ -4,13 +4,26 @@ import { createMarkdownExit } from 'markdown-exit'
 import { configureMarkdown } from '../markdown.mjs'
 import { renderPreview } from './markdown.mjs'
 
-test('预览与博客保留段首、换行后的缩进和行内空格', () => {
+test('工作台和文章按段落自动缩进，保留行内空格及续行缩进', () => {
   const blog = createMarkdownExit({ html: true }).use(configureMarkdown)
   const source = '  一  二\r\n   **三**\n\n　　四'
-  const expected = '<p>\u00a0\u00a0一\u00a0 二<br>\n\u00a0\u00a0\u00a0<strong>三</strong></p>\n<p>　　四</p>\n'
+  const expected = '<p class="post-paragraph">一\u00a0 二<br>\n\u00a0\u00a0\u00a0<strong>三</strong></p>\n<p class="post-paragraph">四</p>\n'
   assert.equal(renderPreview(source).html, expected)
-  assert.equal(blog.render(source), expected)
+  assert.equal(blog.render(source, { id: '/pages/posts/note.md' }), expected)
+  assert.equal(blog.render(source, { id: 'F:\\blog\\pages\\posts\\note.md' }), expected)
+  assert.equal(blog.render('  介绍', { id: '/pages/about/index.md' }), '<p>\u00a0\u00a0介绍</p>\n')
   assert.match(blog.render('![图](a.jpg =300x200)'), /width="300" height="200"/)
+})
+
+test('原有段首空格不叠加，非正文内容不自动缩进', () => {
+  for (const prefix of ['', ' ', '   ', '　　', '&emsp;&emsp;', '&nbsp;&nbsp;']) {
+    assert.equal(renderPreview(prefix + '**正文**').html, '<p class="post-paragraph"><strong>正文</strong></p>\n')
+  }
+  const { html } = renderPreview([
+    '# 标题', '', '> 引用', '', '- 列表', '', '- 第二项', '',
+    '![图片](a.jpg)', '', '![左](a.jpg)\n![右](b.jpg)', '', '    代码块',
+  ].join('\n'))
+  assert.doesNotMatch(html, /post-paragraph/)
 })
 
 test('代码、列表和转义示例保留 Markdown 语义', () => {

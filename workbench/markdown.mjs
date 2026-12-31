@@ -84,7 +84,7 @@ markdown.renderer.rules.link_open = (tokens, index, options, _env, renderer) => 
 }
 
 export function renderPreview(body) {
-  const env = {}
+  const env = { postPreview: true }
   const html = markdown.render(body, env)
   return { html, imageWarning: env.imageWarning }
 }
