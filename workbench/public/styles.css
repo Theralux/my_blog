@@ -145,7 +145,26 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
 .markdown-preview h1:first-child, .markdown-preview h2:first-child, .markdown-preview h3:first-child { margin-top: 0; }
 .markdown-preview p { margin: 0 0 1em; }
 .markdown-preview a { color: var(--blue); }
-.markdown-preview img { display: block; max-width: 100%; height: auto; margin: 1.1em auto; border-radius: 10px; }
+.markdown-preview img { display: block; max-width: 100%; margin: 1.1em auto; border-radius: 10px; }
+@supports (aspect-ratio: attr(width type(<number>)) / 1) {
+  .markdown-preview img[width][height]:not([width$="%"], [height$="%"]) {
+    height: auto;
+    aspect-ratio: attr(width type(<number>)) / attr(height type(<number>));
+  }
+}
+.markdown-preview figure { margin: 1em 0; }
+.markdown-preview figcaption { text-align: center; color: #617087; font-size: .9em; }
+.image-warning { display: block; margin: 0 0 1em; padding: 8px 12px; text-align: left; color: #865419; background: #fff7e9; border: 1px solid #f4dfbd; border-radius: 8px; }
+button.image-warning:hover { border-color: #deae64; }
+.markdown-preview table { display: block; overflow-x: auto; margin: 1em 0; border-collapse: collapse; }
+.markdown-preview th, .markdown-preview td { padding: 5px 12px; border: 1px solid var(--line); }
+.markdown-preview th { background: #f2f5fa; }
+.markdown-preview .align-left { text-align: left; }
+.markdown-preview .align-center { text-align: center; }
+.markdown-preview .align-right { text-align: right; }
+.markdown-preview .task-list-item { list-style: none; }
+.markdown-preview .task-list-item-checkbox { margin: 0 5px 0 -1.4em; vertical-align: middle; }
+.markdown-preview .footnotes { color: #617087; font-size: .9em; }
 .markdown-preview blockquote { margin: 1em 0; padding: 2px 15px; border-left: 3px solid #9cc9f4; background: #f7faff; color: #74839a; }
 .markdown-preview pre { overflow: auto; padding: 13px; border-radius: 8px; background: #f2f5fa; }
 .markdown-preview code { padding: 1px 4px; border-radius: 4px; background: #f2f5fa; font-size: .9em; }

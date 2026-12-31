@@ -1,8 +1,13 @@
 import type { UserThemeConfig } from 'valaxy-theme-yun'
 import { defineValaxyConfig } from 'valaxy'
+import { configureMarkdown } from './markdown.mjs'
 
 export default defineValaxyConfig<UserThemeConfig>({
   theme: 'yun',
+
+  markdown: {
+    config: configureMarkdown,
+  },
 
   themeConfig: {
     type: 'nimbo',

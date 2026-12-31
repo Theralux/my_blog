@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@mdit/plugin-img-size':
+        specifier: 1.3.0
+        version: 1.3.0(markdown-it@15.0.3)
+      markdown-exit:
+        specifier: 1.3.0
+        version: 1.3.0
       valaxy:
         specifier: 1.1.0
         version: 1.1.0(@devframes/agentic@1.2.5(crossws@0.4.15(srvx@1.0.6))(devframe@1.2.5))(@devframes/json-render@1.2.5(@devframes/hub@1.2.5(@devframes/agentic@1.2.5(crossws@0.4.15(srvx@1.0.6))(devframe@1.2.5))(crossws@0.4.15(srvx@1.0.6))(devframe@1.2.5))(devframe@1.2.5))(@nuxt/kit@3.21.11(magicast@0.5.5))(@oxc-project/types@0.154.0)(@types/markdown-it@14.2.0)(@vue/compiler-dom@3.5.44)(@vue/devtools-api@8.2.1)(cac@7.1.0)(crossws@0.4.15(srvx@1.0.6))(eslint@10.13.0(jiti@2.7.0))(lightningcss@1.33.0)(oxc-parser@0.150.0)(rolldown@1.2.14)(srvx@1.0.6)(typescript@5.9.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3)))(rolldown@1.2.14)(vite@8.3.4)(vue@3.5.44(typescript@5.9.3)))(vue@3.5.44(typescript@5.9.3))(yaml@2.9.1)
@@ -21,9 +27,27 @@ importers:
         specifier: ^5.0.0
         version: 5.4.0(@vue/compiler-sfc@3.5.44)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.44(typescript@5.9.3)))(rolldown@1.2.14)(vite@8.3.4)(vue@3.5.44(typescript@5.9.3))
     devDependencies:
+      htmlparser2:
+        specifier: 10.1.0
+        version: 10.1.0
       markdown-it:
         specifier: 15.0.3
         version: 15.0.3
+      markdown-it-attrs:
+        specifier: 5.0.1
+        version: 5.0.1(markdown-it@15.0.3)
+      markdown-it-emoji:
+        specifier: 3.1.0
+        version: 3.1.0
+      markdown-it-footnote:
+        specifier: 4.0.0
+        version: 4.0.0
+      markdown-it-image-figures:
+        specifier: 2.1.1
+        version: 2.1.1(markdown-it@15.0.3)
+      markdown-it-task-lists:
+        specifier: 2.1.1
+        version: 2.1.1
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -673,6 +697,24 @@ packages:
   '@mdit-vue/types@3.0.2':
     resolution: {integrity: sha512-00aAZ0F0NLik6I6Yba2emGbHLxv+QYrPH00qQ5dFKXlAo1Ll2RHDXwY7nN2WAfrx2pP+WrvSRFTGFCNGdzBDHw==}
     engines: {node: '>=20.0.0'}
+
+  '@mdit/helper@1.2.1':
+    resolution: {integrity: sha512-OS++ECXryTqYD3IQFngmYI5Eag8ZftewAmsFnZ8EqBV+YpoTNVFubb9fFgQDkxdNdDT/oh5wtEzcj1Tu1/BLSQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      markdown-it: ^15.0.3
+    peerDependenciesMeta:
+      markdown-it:
+        optional: true
+
+  '@mdit/plugin-img-size@1.3.0':
+    resolution: {integrity: sha512-ZiMIndscjDJeEywWeK/mfGcmegE8htqONe5+Jy/I0GGZzd26S+yf78z+1cOwBD02z9IOcfpl5n07STzQb0WLqA==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      markdown-it: ^15.0.3
+    peerDependenciesMeta:
+      markdown-it:
+        optional: true
 
   '@modelcontextprotocol/client@2.3.1':
     resolution: {integrity: sha512-mIGZXpHsjnZ6lD+gD/WCMpR5k8yVQQ8nNFH1N0Srf7AvnwTUMYD6pvTY8ng2+He5FfV7YMZLmrjL7cLa/cc3dQ==}
@@ -3872,6 +3914,16 @@ snapshots:
       markdown-it: 14.3.3
 
   '@mdit-vue/types@3.0.2': {}
+
+  '@mdit/helper@1.2.1(markdown-it@15.0.3)':
+    optionalDependencies:
+      markdown-it: 15.0.3
+
+  '@mdit/plugin-img-size@1.3.0(markdown-it@15.0.3)':
+    dependencies:
+      '@mdit/helper': 1.2.1(markdown-it@15.0.3)
+    optionalDependencies:
+      markdown-it: 15.0.3
 
   '@modelcontextprotocol/client@2.3.1':
     dependencies:

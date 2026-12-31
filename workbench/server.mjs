@@ -5,8 +5,8 @@ import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import MarkdownIt from 'markdown-it'
 import YAML from 'yaml'
+import { renderPreview } from './markdown.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(__dirname, '..')
@@ -34,22 +34,6 @@ const allowedOrigins = new Set([
   `http://127.0.0.1:${workbenchPort}`,
   `http://localhost:${workbenchPort}`,
 ])
-
-const markdown = new MarkdownIt({
-  html: false,
-  linkify: true,
-  typographer: true,
-})
-
-const defaultLinkOpen = markdown.renderer.rules.link_open
-  || ((tokens, index, options, _env, renderer) => renderer.renderToken(tokens, index, options))
-
-markdown.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
-  const token = tokens[index]
-  token.attrSet('target', '_blank')
-  token.attrSet('rel', 'noopener noreferrer')
-  return defaultLinkOpen(tokens, index, options, env, renderer)
-}
 
 let previewProcess = null
 let previewStarting = null
@@ -705,7 +689,7 @@ async function route(request, response) {
 
   if (method === 'POST' && pathname === '/api/markdown-preview') {
     const payload = await readJson(request)
-    return json(response, 200, { html: markdown.render(String(payload.body ?? '')) })
+    return json(response, 200, renderPreview(String(payload.body ?? '')))
   }
 
   if (method === 'GET' && pathname === '/api/status') {

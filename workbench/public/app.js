@@ -290,15 +290,47 @@
     const sequence = ++state.previewSequence
     ui.markdownPreview.textContent = '正在生成预览…'
     try {
-      const { html } = await api('/api/markdown-preview', jsonOptions('POST', { body: ui.bodyInput.value }))
+      const { html, imageWarning } = await api('/api/markdown-preview', jsonOptions('POST', { body: ui.bodyInput.value }))
       if (sequence !== state.previewSequence) return
-      if (html) ui.markdownPreview.innerHTML = html
-      else ui.markdownPreview.textContent = '正文还是空白，先写下几句话吧。'
+      if (!html) {
+        ui.markdownPreview.textContent = '正文还是空白，先写下几句话吧。'
+        return
+      }
+      ui.markdownPreview.innerHTML = html
+      for (const image of ui.markdownPreview.querySelectorAll('img')) {
+        for (const property of ['width', 'height', 'max-width', 'max-height', 'min-width', 'min-height', 'zoom']) {
+          const value = image.getAttribute('data-' + property)
+          if (value) image.style.setProperty(property, value)
+        }
+      }
+      if (imageWarning) {
+        const warning = document.createElement('button')
+        warning.type = 'button'
+        warning.className = 'image-warning'
+        warning.textContent = `正文第 ${imageWarning} 行的图片写法可能有误。请检查 ![说明](地址) 的空格和括号。点击定位到原文。`
+        warning.addEventListener('click', () => {
+          setTab('write')
+          const lines = ui.bodyInput.value.split('\n')
+          const start = lines.slice(0, imageWarning - 1).join('\n').length + (imageWarning > 1 ? 1 : 0)
+          ui.bodyInput.focus()
+          ui.bodyInput.setSelectionRange(start, start + lines[imageWarning - 1].length)
+        })
+        ui.markdownPreview.prepend(warning)
+      }
     }
     catch (error) {
       if (sequence === state.previewSequence) ui.markdownPreview.textContent = error.message
     }
   }
+
+  ui.markdownPreview.addEventListener('error', (event) => {
+    const image = event.target
+    if (!(image instanceof HTMLImageElement)) return
+    const warning = document.createElement('span')
+    warning.className = 'image-warning'
+    warning.textContent = `图片加载失败，请检查路径或重新插入图片（${image.alt || image.getAttribute('src')}）。`
+    image.replaceWith(warning)
+  }, true)
 
   function insertText(text, selectionOffset = text.length, selectionLength = 0) {
     const input = ui.bodyInput
