@@ -4,6 +4,81 @@ article.markdown-body > p.post-paragraph {
   text-indent: 2em;
 }
 
+// Yun 跳转到标题时只预留 64px。目录与主导航共用一行，避免遮住目标小节。
+@media (width < 1280px) {
+  #app:has(.yun-local-outline-trigger:only-child) {
+    .nav-menu-title-container {
+      display: none;
+    }
+
+    .yun-local-outline-nav {
+      position: fixed;
+      z-index: calc(var(--yun-z-nav-menu) + 1);
+      top: 0;
+      left: 50%;
+      height: var(--yun-nav-height);
+      margin: 0;
+      transform: translateX(-50%);
+      border: 0;
+      background: transparent;
+    }
+
+    .yun-local-outline-trigger {
+      padding: 0;
+      gap: 4px;
+      color: var(--va-c-primary);
+    }
+
+    .yun-layout-wrapper-content.has-local-outline {
+      margin-top: var(--yun-nav-height);
+    }
+  }
+
+  #yun-page-outline .outline-link {
+    display: block;
+    line-height: 44px;
+    font-size: 1rem;
+  }
+
+  // 在主题切换、搜索两个按钮左侧留出回顶入口，保留 44px 点按区域。
+  #app:has(article.markdown-body) .back-to-top.yun-icon-btn {
+    z-index: calc(var(--yun-z-nav-menu) + 1);
+    top: calc((var(--yun-nav-height) - 44px) / 2);
+    right: 6rem;
+    width: 44px;
+    height: 44px;
+
+    &::before,
+    &::after {
+      inset: 5px;
+    }
+  }
+}
+
+@media (width < 768px) {
+  article.markdown-body {
+    h1 { font-size: 1.375rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.125rem; }
+    h4 { font-size: 1.0625rem; }
+  }
+
+  // 窄屏上，居中的目录或篇名给回顶按钮让出空间。
+  #app:has(article.markdown-body):has(.back-to-top.show) {
+    .yun-local-outline-nav:has(.yun-local-outline-trigger:only-child) {
+      margin-left: clamp(-22px, 50vw - 182px, 0px);
+    }
+
+    .nav-menu-title-container {
+      margin-right: 44px;
+    }
+
+    .nav-menu-post-title {
+      max-width: min(10rem, 100vw - 12rem - 44px);
+    }
+  }
+}
+
 // 图片按原比例填充圆形头像。
 .yun-author-avatar > img {
   object-fit: cover;

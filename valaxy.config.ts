@@ -11,6 +11,8 @@ export default defineValaxyConfig<UserThemeConfig>({
 
   themeConfig: {
     type: 'nimbo',
+    // 篇名由主题单独渲染，正文里用 # 写的小节也应出现在目录中。
+    outline: [1, 4],
     colors: {
       primary: '#0078E7',
     },
